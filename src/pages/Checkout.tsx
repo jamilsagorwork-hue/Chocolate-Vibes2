@@ -98,34 +98,39 @@ export function Checkout() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, x: 20 }}
-                className="flex gap-6 p-6 backdrop-blur-xl bg-white/5 rounded-3xl border border-white/10 group hover:bg-white/10 transition-all"
+                className="flex flex-col sm:flex-row gap-4 sm:gap-6 p-5 sm:p-6 backdrop-blur-xl bg-white/5 rounded-3xl border border-white/10 group hover:bg-white/10 transition-all transition-colors"
               >
-                <img src={item.imageUrl} className="w-24 h-24 object-cover rounded-2xl shadow-lg group-hover:scale-105 transition-transform" />
-                <div className="flex-1 space-y-1">
-                  <h3 className="font-bold text-lg text-white">{item.name}</h3>
-                  <p className="text-amber-500 font-mono font-bold">{formatPrice(item.price)}</p>
-                  <div className="flex items-center gap-6 pt-4">
-                    <div className="flex items-center backdrop-blur-md bg-white/5 rounded-xl border border-white/10 overflow-hidden">
+                <div className="flex gap-4 sm:gap-6 flex-1">
+                  <img src={item.imageUrl} className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-2xl shadow-lg group-hover:scale-105 transition-transform shrink-0" />
+                  <div className="flex-1 space-y-1">
+                    <h3 className="font-bold text-base sm:text-lg text-white">{item.name}</h3>
+                    <p className="text-amber-500 font-mono font-bold text-sm">{formatPrice(item.price)}</p>
+                    <div className="flex items-center gap-4 pt-3">
+                      <div className="flex items-center backdrop-blur-md bg-white/5 rounded-xl border border-white/10 overflow-hidden">
+                        <button 
+                          onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                          className="p-1 px-3 text-stone-400 hover:text-white hover:bg-white/10 transition-colors"
+                        >-</button>
+                        <span className="px-2 text-[10px] font-black text-white">{item.quantity}</span>
+                        <button 
+                          onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                          className="p-1 px-3 text-stone-400 hover:text-white hover:bg-white/10 transition-colors"
+                        >+</button>
+                      </div>
                       <button 
-                        onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                        className="p-1 px-4 text-stone-400 hover:text-white hover:bg-white/10 transition-colors"
-                      >-</button>
-                      <span className="px-4 text-xs font-black text-white">{item.quantity}</span>
-                      <button 
-                        onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                        className="p-1 px-4 text-stone-400 hover:text-white hover:bg-white/10 transition-colors"
-                      >+</button>
+                        onClick={() => removeFromCart(item.id)}
+                        className="text-stone-600 hover:text-red-400 transition-colors"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
                     </div>
-                    <button 
-                      onClick={() => removeFromCart(item.id)}
-                      className="text-stone-600 hover:text-red-400 transition-colors"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
                   </div>
                 </div>
-                <div className="font-mono font-bold text-amber-100 text-lg">
-                  {formatPrice(item.price * item.quantity)}
+                <div className="flex sm:block justify-between items-center sm:text-right pt-4 sm:pt-0 border-t sm:border-t-0 border-white/5">
+                  <span className="sm:hidden text-[10px] font-black text-stone-500 uppercase tracking-widest">Subtotal</span>
+                  <div className="font-mono font-bold text-amber-100 text-base sm:text-lg">
+                    {formatPrice(item.price * item.quantity)}
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -134,10 +139,10 @@ export function Checkout() {
       </div>
 
       {/* Checkout Form */}
-      <div className="backdrop-blur-3xl bg-black/40 p-10 rounded-[2.5rem] border border-white/10 h-fit sticky top-24 shadow-2xl">
-        <h2 className="text-2xl font-serif font-bold text-white mb-8">Completion</h2>
-        <form onSubmit={handleSubmit} className="space-y-8">
-          <div className="space-y-6">
+      <div className="backdrop-blur-3xl bg-black/40 p-6 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] border border-white/10 h-fit sticky top-24 shadow-2xl">
+        <h2 className="text-xl sm:text-2xl font-serif font-bold text-white mb-6 sm:mb-8">Completion</h2>
+        <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-8">
+          <div className="space-y-4 sm:space-y-6">
             <div className="space-y-2">
               <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-stone-500 mb-1">Customer Name</label>
               <input 

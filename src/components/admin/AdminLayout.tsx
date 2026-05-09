@@ -38,9 +38,9 @@ export function AdminLayout() {
   ];
 
   return (
-    <div className="flex flex-col md:flex-row gap-10">
-      <aside className="w-full md:w-72 flex flex-col gap-6">
-        <div className="backdrop-blur-2xl bg-black/40 rounded-[2.5rem] border border-white/10 p-8 flex flex-col shadow-2xl overflow-hidden">
+    <div className="flex flex-col lg:flex-row gap-8 lg:gap-10">
+      <aside className="w-full lg:w-72 flex flex-col gap-6">
+        <div className="backdrop-blur-2xl bg-black/40 rounded-[2.5rem] border border-white/10 p-6 md:p-8 flex flex-col shadow-2xl overflow-hidden">
           <div className="flex items-center justify-between mb-10">
             <h2 className="text-lg font-bold flex items-center gap-2 uppercase tracking-[0.2em] text-amber-500">
               <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
@@ -84,7 +84,7 @@ export function AdminLayout() {
         </Link>
       </aside>
 
-      <main className="flex-1 backdrop-blur-2xl bg-black/30 p-10 rounded-[3rem] border border-white/10 shadow-xl min-h-[700px]">
+      <main className="flex-1 backdrop-blur-2xl bg-black/30 p-6 md:p-10 rounded-[2.5rem] md:rounded-[3rem] border border-white/10 shadow-xl min-h-[500px] md:min-h-[700px]">
         <Outlet />
       </main>
     </div>

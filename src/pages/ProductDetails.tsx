@@ -78,13 +78,13 @@ export function ProductDetails() {
             {product.description}
           </p>
 
-          <div className="grid grid-cols-2 gap-6 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-12">
             <div className="p-5 backdrop-blur-xl bg-white/5 rounded-3xl border border-white/10 flex items-center gap-4 group hover:bg-white/10 transition-colors">
-               <ShieldCheck className="w-6 h-6 text-amber-500" />
+               <ShieldCheck className="w-6 h-6 text-amber-500 shrink-0" />
                <span className="text-[10px] font-black uppercase tracking-widest text-stone-300">Handmade Quality</span>
             </div>
             <div className="p-5 backdrop-blur-xl bg-white/5 rounded-3xl border border-white/10 flex items-center gap-4 group hover:bg-white/10 transition-colors">
-               <Truck className="w-6 h-6 text-amber-500" />
+               <Truck className="w-6 h-6 text-amber-500 shrink-0" />
                <span className="text-[10px] font-black uppercase tracking-widest text-stone-300">Express Delivery</span>
             </div>
           </div>

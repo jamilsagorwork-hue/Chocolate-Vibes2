@@ -36,29 +36,29 @@ export function ProductCard({ product }: ProductCardProps) {
         />
         <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity" />
         
-        <div className="absolute top-4 right-4 flex flex-col gap-2 translate-x-16 group-hover:translate-x-0 transition-transform duration-500 ease-out">
+        <div className="absolute top-2 right-2 md:top-4 md:right-4 flex flex-col gap-2 translate-x-0 md:translate-x-16 md:group-hover:translate-x-0 transition-transform duration-500 ease-out">
           <button 
             onClick={handleBuyNow}
             disabled={product.stock === 0}
-            className="p-3 bg-amber-600 text-black rounded-full shadow-xl hover:bg-amber-500 active:scale-90 transition-all disabled:opacity-50"
+            className="p-2 md:p-3 bg-amber-600 text-black rounded-full shadow-xl hover:bg-amber-500 active:scale-90 transition-all disabled:opacity-50"
             title="Buy Now"
           >
-            <Zap className="w-5 h-5 fill-current" />
+            <Zap className="w-4 h-4 md:w-5 md:h-5 fill-current" />
           </button>
           <button 
             onClick={() => addToCart(product)}
             disabled={product.stock === 0}
-            className="p-3 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-full shadow-xl hover:bg-white/20 active:scale-90 transition-all disabled:opacity-50"
+            className="p-2 md:p-3 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-full shadow-xl hover:bg-white/20 active:scale-90 transition-all disabled:opacity-50"
             title="Add to Cart"
           >
-            <Plus className="w-5 h-5 stroke-[3px]" />
+            <Plus className="w-4 h-4 md:w-5 md:h-5 stroke-[3px]" />
           </button>
           <Link 
             to={`/product/${product.id}`}
-            className="p-3 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-full shadow-xl hover:bg-white/20 active:scale-90 transition-all"
+            className="p-2 md:p-3 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-full shadow-xl hover:bg-white/20 active:scale-90 transition-all"
             title="View Details"
           >
-            <Info className="w-5 h-5" />
+            <Info className="w-4 h-4 md:w-5 md:h-5" />
           </Link>
         </div>
 

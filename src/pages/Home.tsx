@@ -3,7 +3,7 @@ import { Product } from '../constants';
 import { productService } from '../services/productService';
 import { ProductCard } from '../components/shop/ProductCard';
 import { motion } from 'motion/react';
-import { Loader2, Sparkles, Truck, Shield } from 'lucide-react';
+import { Loader2, Sparkles, Truck, Shield, ShoppingCart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export function Home() {
@@ -71,19 +71,19 @@ export function Home() {
           </motion.div>
           
           <motion.h1 
-            initial={{ y: 30, opacity: 0 }}
+            initial={{ y: 0, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="text-7xl md:text-9xl font-serif font-bold text-white mb-8 tracking-tighter leading-[0.8] drop-shadow-2xl"
+            className="text-5xl sm:text-7xl md:text-9xl font-serif font-bold text-white mb-6 md:mb-8 tracking-tighter leading-none md:leading-[0.8] drop-shadow-2xl"
           >
-            Dubai <span className="text-amber-500 block italic">Vibes.</span>
+            Dubai <span className="text-amber-500 block italic md:inline md:ml-4">Vibes.</span>
           </motion.h1>
           
           <motion.p 
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.6 }}
-            className="text-stone-200 max-w-2xl mx-auto mb-12 text-lg md:text-xl font-medium leading-relaxed drop-shadow-lg"
+            className="text-stone-200 max-w-2xl mx-auto mb-10 md:mb-12 text-base md:text-xl font-medium leading-relaxed drop-shadow-lg"
           >
             Indulge in the viral Dubai Pistachio Kunafa chocolate. 
             Handcrafted with 100% pure pistachio and rich Belgian chocolate.
@@ -102,11 +102,11 @@ export function Home() {
               Order Now
             </button>
             <Link 
-              to="/admin"
+              to="/shop"
               className="w-full sm:w-auto px-12 py-5 rounded-full text-[10px] font-black uppercase tracking-widest text-white border border-white/20 bg-white/5 backdrop-blur-md hover:bg-white/10 transition-all flex items-center justify-center gap-3"
             >
-              <Shield className="w-4 h-4" />
-              Manage Shop
+              <ShoppingCart className="w-4 h-4" />
+              Shop Collection
             </Link>
           </motion.div>
         </div>
@@ -214,7 +214,7 @@ export function Home() {
       </section>
 
       {/* Newsletter Section */}
-      <section className="relative overflow-hidden rounded-[3rem] p-12 md:p-20 text-center">
+      <section className="relative overflow-hidden rounded-[2.5rem] md:rounded-[3rem] p-8 md:p-20 text-center">
         <div className="absolute inset-0 bg-amber-600/5 backdrop-blur-3xl -z-10" />
         <div className="absolute -top-24 -left-24 w-64 h-64 bg-amber-600/10 rounded-full blur-[100px]" />
         <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-amber-600/10 rounded-full blur-[100px]" />
